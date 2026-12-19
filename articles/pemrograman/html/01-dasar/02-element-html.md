@@ -2,99 +2,47 @@
 sidebar_position: 2
 ---
 
-# Element HTML
+# Elemen HTML
 
-## Element HTML
-
-Elemen HTML adalah blok bangunan utama dari halaman web. Elemen-elemen ini digunakan untuk menyusun dan menampilkan konten di browser. Elemen HTML terdiri dari tag pembuka, isi (content), dan tag penutup. Beberapa elemen mungkin tidak memiliki isi atau tag penutup (disebut elemen kosong).
-
-Example:
+Elemen HTML adalah blok bangunan utama halaman web. Umumnya, sebuah elemen terdiri dari **tag pembuka**, **konten**, dan **tag penutup**.
 
 ```html
 <p>Ini adalah paragraf.</p>
 ```
 
-| Start Tag |   Element Content   | End Tag |
-| --------- | :-----------------: | ------- |
-| `<p>`     | ini adalah paragraf | `</p>`  |
-| `<h1>`    | ini adalah heading  | `</h1>` |
-| `<br/>`   |        none         | none    |
+| Start Tag | Element Content | End Tag |
+| --- | :---: | --- |
+| `<p>` | Ini adalah paragraf | `</p>` |
+| `<h1>` | Ini adalah heading | `</h1>` |
+| `<br />` | *(tidak ada)* | *(tidak ada)* |
 
-:::tip Catatan
-
-Beberapa elemen HTML tidak memiliki konten (seperti elemen `<br>`). Elemen-elemen ini disebut elemen kosong. Elemen kosong tidak memiliki tag penutup!
-
+:::tip Void Elements (Elemen Kosong)
+Beberapa elemen tidak memiliki konten maupun tag penutup — contohnya `<br>`, `<hr>`, `<img>`, `<input>`, dan `<meta>`. Di HTML5, menulis `<br>` maupun `<br />` sama-sama valid.
 :::
 
-## Elemen HTML Bersarang
+## Elemen HTML Bersarang (Nesting)
 
-Elemen HTML dapat bersarang (ini berarti suatu elemen dapat berisi elemen lain).Semua dokumen HTML terdiri dari elemen-elemen HTML yang bertingkat. Contoh berikut berisi empat elemen HTML ( `<html>`, `<body>`, `<h1>` dan `<p>`)
+Elemen HTML dapat berisi elemen lain di dalamnya. Pastikan urutan penutupan tag selalu benar (**last opened, first closed**):
 
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <h1>My First Heading</h1>
-    <p>My first paragraph.</p>
-  </body>
-</html>
+```html title="benar ✅"
+<p>Ini adalah teks <strong>sangat penting</strong> di paragraf.</p>
 ```
 
-Contoh Dijelaskan :
-
-Elemen tersebut `<html>` merupakan elemen akar dan mendefinisikan keseluruhan dokumen HTML. Ia memiliki tag awal `<html>` dan tag akhir `</html>`. Kemudian di dalam `<html>` elemen tersebut ada `<body>` elemen
-
-```html
-<body>
-  <h1>My First Heading</h1>
-  <p>My first paragraph.</p>
-</body>
+```html title="salah ❌ (tag bersilangan)"
+<p>Ini adalah teks <strong>sangat penting</p> di paragraf.</strong>
 ```
 
-Element `<body>` mendefinisikan bagian utama dokumen HTML dan memiliki tag awal `<body>` dan tag akhir `</body>`. Tag `<body>` berisi elemen-elemen lain, seperti `<h1>` dan `<p>`.
+## Jangan Melewatkan Tag Penutup
 
-```html
-<h1>My First Heading</h1>
-<p>My first paragraph.</p>
-```
+Walaupun browser terkadang masih bisa menampilkan halaman saat tag penutup lupa ditulis, hal ini bisa menyebabkan tata letak rusak dan sulit di-debug. Selalu tutup tag non-void dengan disiplin.
 
-Elemen `<h1>` mendefinisikan judul ia memiliki tag awal `<h1>` dan tag akhir `</h1>` sama hal nya dengan tag `<p>` elemen ini juga memiliki tag awal `<p>` dan tag akhir `</p>`
+## Block-level vs Inline Elements
 
-## Jangan Pernah Melewatkan Tag Akhir
+| Jenis | Perilaku | Contoh |
+| --- | --- | --- |
+| **Block** | Memulai baris baru dan mengambil lebar penuh parent | `<div>`, `<p>`, `<h1>`–`<h6>`, `<section>`, `<ul>` |
+| **Inline** | Mengalir sebaris dengan teks, hanya selebar kontennya | `<span>`, `<a>`, `<strong>`, `<em>`, `<img>` |
 
-Beberapa elemen HTML akan ditampilkan dengan benar, bahkan jika Anda lupa tag penutup:
+## Huruf Kecil & Konvensi
 
-```html
-<html>
-  <body>
-    <p>This is a paragraph</p>
-    <p>This is a paragraph</p>
-  </body>
-</html>
-```
-
-:::danger Catatan
-
-    Namun, jangan pernah mengandalkan ini! Hasil yang tidak diharapkan dan kesalahan dapat terjadi jika Anda lupa tag penutup!
-
-:::
-
-## Elemen HTML Kosong
-
-Elemen HTML tanpa konten disebut elemen kosong. Tag ini `<br>` mendefinisikan jeda baris, dan merupakan elemen kosong tanpa tag penutup
-
-example :
-
-```html
-<p>
-  This is a <br />
-  paragraph with a line break.
-</p>
-```
-
-## HTML tidak peka huruf BESAR/kecil
-
-Tag HTML tidak peka huruf besar/kecil: `<P>artinya sama dengan <p>`.
-Standar HTML tidak mengharuskan tag huruf kecil, tetapi W3C merekomendasikan huruf kecil dalam HTML, dan menuntut huruf kecil untuk jenis dokumen yang lebih ketat seperti XHTML.
-
-dan kalian bisa lihat di contoh di atas author tidak pernah menggunakan tag huruf besar
+Tag HTML tidak peka huruf besar/kecil (`<P>` sama dengan `<p>`), namun standar industri modern mewajibkan **huruf kecil** agar konsisten dan bersih.

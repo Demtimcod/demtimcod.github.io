@@ -92,6 +92,18 @@ const config = {
         sidebarPath: require.resolve("./sidebars.js"),
       },
     ],
+    [
+      "@docusaurus/plugin-content-docs",
+      {
+        id: "intro-rust",
+        path: "articles/pemrograman/rust",
+        routeBasePath: "pemrograman/rust",
+        sidebarPath: require.resolve("./sidebars.js"),
+        remarkPlugins: [[math, { singleDollarTextMath: true }]],
+        rehypePlugins: [katex],
+        include: ["**/*.{md,mdx}"],
+      },
+    ],
     "./src/plugins/tailwind-config.js",
   ],
 
@@ -111,21 +123,16 @@ const config = {
       navbar: {
         title: "DemtimCod Docs",
         logo: {
-          alt: "My Site Logo",
+          alt: "DemtimCod Logo",
           src: "img/dc-logo.jpg",
         },
+        hideOnScroll: false,
         items: [
           {
             type: "docSidebar",
             sidebarId: "tutorialSidebar",
             position: "left",
-            label: "About",
-          },
-          { to: "/blog", label: "Blog", position: "right" },
-          {
-            href: "https://github.com/demtimcod",
-            label: "GitHub",
-            position: "right",
+            label: "Docs",
           },
           {
             position: "left",
@@ -133,29 +140,32 @@ const config = {
             items: [
               {
                 to: "/pemrograman/html/intro",
-                label: "html",
+                label: "HTML",
               },
               {
                 to: "/pemrograman/css/intro",
-                label: "css",
+                label: "CSS",
               },
-              // {
-              //   to: "/pemrograman/javascript/intro",
-              //   label: "javascript",
-              // },
               {
                 to: "/pemrograman/python/intro",
-                label: "python",
+                label: "Python",
               },
-              // {
-              //   to: "/pemrograman/php/intro",
-              //   label: "PHP",
-              // },
-              // {
-              //   to: "/pemrograman/typescript/intro",
-              //   label: "TypeScript",
-              // },
+              {
+                to: "/pemrograman/rust/intro",
+                label: "Rust",
+              },
             ],
+          },
+          { to: "/blog", label: "Blog", position: "left" },
+          {
+            href: "https://github.com/AbrorilHuda",
+            label: "AbrorilHuda",
+            position: "right",
+          },
+          {
+            href: "https://github.com/Demtimcod",
+            label: "GitHub",
+            position: "right",
           },
         ],
       },
@@ -164,42 +174,67 @@ const config = {
         style: "dark",
         links: [
           {
-            title: "Docs",
+            title: "Jalur Belajar",
             items: [
               {
-                label: "Tutorial",
+                label: "HTML",
+                to: "/pemrograman/html/intro",
+              },
+              {
+                label: "CSS",
+                to: "/pemrograman/css/intro",
+              },
+              {
+                label: "Python",
+                to: "/pemrograman/python/intro",
+              },
+              {
+                label: "Rust",
+                to: "/pemrograman/rust/intro",
+              },
+            ],
+          },
+          {
+            title: "Dokumentasi",
+            items: [
+              {
+                label: "Pengantar Docs",
                 to: "/docs/intro",
               },
-            ],
-          },
-          {
-            title: "Community",
-            items: [
               {
-                label: "Github",
-                href: "https://github.com/demtimcod",
-              },
-            ],
-          },
-          {
-            title: "More",
-            items: [
-              {
-                label: "Blog",
+                label: "Blog & Update",
                 to: "/blog",
               },
               {
-                label: "GitHub",
-                href: "https://github.com/demtimcod",
+                label: "Repositori Komunitas",
+                to: "/#repositori",
+              },
+            ],
+          },
+          {
+            title: "Komunitas",
+            items: [
+              {
+                label: "GitHub Demtimcod",
+                href: "https://github.com/Demtimcod",
+              },
+              {
+                label: "Maintainer · AbrorilHuda",
+                href: "https://github.com/AbrorilHuda",
+              },
+              {
+                label: "Tanya & Diskusi (Issues)",
+                href: "https://github.com/Demtimcod/tanya-tanya-demtimcod",
               },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} demtimcod`,
+        copyright: `Copyright © ${new Date().getFullYear()} DemtimCod · Maintained by AbrorilHuda`,
       },
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
+        additionalLanguages: ["rust", "toml"],
       },
     }),
 };

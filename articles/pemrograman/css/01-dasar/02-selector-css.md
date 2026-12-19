@@ -4,109 +4,69 @@ sidebar_position: 2
 
 # Selector CSS
 
-## Apa itu Selector CSS?
+Selector menentukan elemen HTML mana yang akan menerima aturan gaya CSS.
 
-Selector dalam CSS adalah bagian dari aturan CSS yang digunakan untuk menentukan elemen HTML mana yang akan diterapkan gaya tertentu. Selector memungkinkan Anda untuk memilih elemen berdasarkan jenis, kelas, id, atribut, status, atau hubungan dengan elemen lain.
+## 1. Selector Dasar
 
-## Macam Macam Selector di Css
-
-| name               | example            | description                                                           |
-| ------------------ | ------------------ | --------------------------------------------------------------------- |
-| Class Selector     | `.class-name`      | Digunakan untuk memilih elemen-elemen yang memiliki class tertentu.   |
-| ID Selector        | `#id-name`         | Digunakan untuk memilih elemen-elemen yang memiliki ID tertentu.      |
-| Attribute Selector | `[attribute-name]` | Digunakan untuk memilih elemen-elemen yang memiliki atribut tertentu. |
-| Tag Selector       | `<tag-name>`       | Digunakan untuk memilih elemen-elemen yang memiliki tag tertentu.     |
-| Selector Universal | `*`                | Digunakan untuk memilih semua elemen di halaman.                      |
-
-### contoh penggunaan selector css
-
-kita sebelumnya sudah memahami apa itu css dan metode penulisan css pada materi selanjutnya kita akan mempelajari selector
-
-contoh penggunaan selector css:
+| Nama | Contoh | Deskripsi |
+| --- | --- | --- |
+| Tag Selector | `h1` | Memilih semua elemen dengan tag tertentu. |
+| Class Selector | `.card` | Memilih semua elemen dengan class tersebut (bisa dipakai ulang). |
+| ID Selector | `#header` | Memilih elemen dengan ID unik (maksimal 1 per halaman). |
+| Attribute Selector | `input[type="text"]` | Memilih elemen berdasarkan atribut tertentu. |
+| Universal Selector | `*` | Memilih semua elemen di halaman. |
 
 ```css
-/* selector class */
-
-.red {
-  color: red;
+/* Class selector (paling sering digunakan) */
+.tombol-utama {
+  background-color: #2563eb;
+  color: white;
 }
-```
 
-selector ini di gunakan untuk mengatur warna teks menjadi merah pada elemen-elemen dengan class "red".
-
-```html
-<h1 class="red">ini akan berubah menjadi merah</h1>
-```
-
-```css
-/* selector id */
-
-#red {
-  color: red;
+/* ID selector */
+#judul-utama {
+  font-size: 2rem;
 }
-```
 
-selector ini di gunakan untuk mengatur warna teks menjadi merah pada elemen-elemen dengan id "red".
-
-```html
-<h1 id="red">ini akan berubah menjadi merah</h1>
-```
-
-:::danger Catatan
-
-    id hanya bisa di berikan di satu tag html karena id bersifat unik saja lebih baik menggunakan class untuk perubahan yang lebih banyak
-
-:::
-
-```css
-/* selector tag */
-
-h1 {
-  color: red;
-}
-```
-
-selector ini di gunakan untuk mengatur warna teks menjadi merah pada elemen-elemen dengan tag "h1" seperti contoh sebelumnya di materi pengenalan css.
-
-```html
-<h1>ini akan berubah menjadi merah</h1>
-```
-
-kita merubah h1 menjadi warna merah menggunak tag html saja
-
-```css
-/* selector attribute */
+/* Attribute selector */
 input[type="text"] {
-  border: 1px solid black;
+  border: 1px solid #94a3b8;
 }
 ```
 
-selector ini di gunakan untuk mengatur border menjadi hitam pada elemen-elemen input dengan atribut type="text".
-
-```html
-<input type="text" /> <input type="password" />
-```
-
-menurut kalian yang akan berubah menjadi hitam bordernya, input yang mana?
-
-yapss.. input yang memiliki tipe text yang akan berubah sebab kita menargetkan perubahan kepada input yang memiliki `type="text"`
-
-tak kalah penting ada sebuah selector yang cukup sakti yaitu selector universal sebab dia akan menargetkan semua elemen html
+## 2. Combinators (Relasi Antar Elemen)
 
 ```css
-/* selector universal */
+/* Descendant: semua <p> di dalam .artikel */
+.artikel p { line-height: 1.7; }
 
-* {
-  color: red;
+/* Direct child: hanya <li> anak langsung dari <ul> */
+ul > li { list-style: disc; }
+
+/* Adjacent sibling: <p> yang tepat berada setelah <h2> */
+h2 + p { margin-top: 0; }
+```
+
+## 3. Pseudo-class & Pseudo-element
+
+- **Pseudo-class (`:`)**: memilih elemen berdasarkan **state** tertentu (`:hover`, `:focus-visible`, `:first-child`, `:nth-child(2n)`).
+- **Pseudo-element (`::`)**: menata **bagian virtual** dari elemen (`::before`, `::after`, `::placeholder`).
+
+```css
+.tombol-utama:hover {
+  background-color: #1d4ed8;
+}
+
+.tombol-utama:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+input::placeholder {
+  color: #64748b;
 }
 ```
 
-code css ini dia akan merubah seluruh elemen html menjadi warna merah cukup sakti kan
-
-:::tip
-
-    Selector * dapat mempengaruhi elemen apa pun di halaman Anda, jadi pastikan Anda tidak mengubah elemen dengan cara yang tidak diinginkan secara global. Gunakan hanya saat diperlukan.
-
+:::tip Gunakan Class untuk Styling
+Hindari menggunakan `#id` untuk styling CSS karena *specificity*-nya terlalu tinggi sehingga sulit ditimpa nanti. Simpan `id` untuk anchor link dan hubungan `<label for="...">`.
 :::
-
-mungkin sampai sini aja materi selector jika ada pertanyaan dan kritik untuk materi yang kita buat ke email yang ada di github [demtimcod](https://github.com/demtimcod)

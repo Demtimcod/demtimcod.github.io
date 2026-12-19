@@ -4,24 +4,26 @@ sidebar_position: 1
 
 # Pengenalan HTML
 
-HTML (HyperText Markup Language) adalah bahasa markup yang digunakan untuk membuat dan menyusun halaman web. HTML menyediakan struktur dasar dari sebuah halaman web dengan menggunakan elemen-elemen seperti teks, gambar, link, dan lainnya. Setiap elemen di dalam HTML diidentifikasi menggunakan tag yang menandai awal dan akhir dari elemen tersebut.
+**HTML (HyperText Markup Language)** adalah bahasa markup yang digunakan untuk membuat dan menyusun struktur halaman web. HTML menggunakan elemen-elemen seperti judul, paragraf, gambar, link, dan formulir agar browser tahu cara menampilkan konten tersebut.
 
-## Sejarah HTML
+## Sejarah Singkat HTML
 
-HTML pertama kali dikembangkan oleh Tim Berners-Lee pada akhir 1980-an untuk memudahkan berbagi informasi di web. Versi resmi pertama, HTML 1.0, dirilis pada 1993, dan HTML terus berkembang melalui HTML 2.0 (1995), HTML 3.2 (1997), dan HTML 4.01 (1999), yang memperkenalkan dukungan untuk CSS. HTML5, dirilis pada 2014, membawa fitur modern seperti dukungan video/audio, elemen semantik, dan API untuk aplikasi web interaktif. Kini, pengembangan HTML bersifat berkelanjutan, menjadikannya pondasi web modern dengan peningkatan yang terus menerus.
+HTML pertama kali dikembangkan oleh Tim Berners-Lee pada akhir 1980-an untuk memudahkan berbagi dokumen di web. Versi resmi pertama, HTML 1.0, dirilis pada 1993, lalu berkembang melalui HTML 2.0 (1995), HTML 3.2 (1997), dan HTML 4.01 (1999). **HTML5** (standar hidup saat ini) membawa fitur modern seperti elemen semantik, dukungan native audio/video, Canvas, dan berbagai Web API.
 
 ## Kenapa Belajar HTML?
 
-Belajar HTML penting karena HTML adalah dasar dari semua halaman web, memungkinkan kita membuat dan menyusun konten secara efisien. Dengan menguasai HTML, kita dapat membangun situs web dari awal, memahami struktur dokumen, dan mengoptimalkan tampilan konten di berbagai perangkat. HTML juga menjadi fondasi untuk mempelajari teknologi web lainnya seperti CSS dan JavaScript, sehingga membantu mengembangkan keterampilan dalam desain web dan pengembangan aplikasi web yang interaktif dan responsif.
+- **Fondasi seluruh web**: setiap website, framework (React, Vue, Next.js), hingga email template pada akhirnya menghasilkan HTML.
+- **Mudah dipelajari, berdampak besar**: HTML yang rapi langsung meningkatkan keterbacaan, SEO, dan aksesibilitas.
+- **Pintu masuk**: menjadi dasar wajib sebelum mempelajari CSS dan JavaScript.
 
-## Contoh code HTML
+## Struktur Dasar Dokumen HTML5
 
-di bawah ini adalah sytax awal dari html
-
-```html
+```html title="index.html"
 <!DOCTYPE html>
-<html>
+<html lang="id">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Judul Halaman</title>
   </head>
   <body>
@@ -32,10 +34,10 @@ di bawah ini adalah sytax awal dari html
 </html>
 ```
 
-penjelasan :
-
-- `<!DOCTYPE html>` : Menunjukkan bahwa dokumen menggunakan HTML5.
-- `<html>` : Elemen yang membungkus seluruh konten halaman.
-- `<head>` : Berisi informasi meta tentang halaman, seperti judul (`<title>`).
-- `<body>`: Berisi konten utama yang ditampilkan di halaman web.
-- `<h1>, <p>, <a>` : Tag yang digunakan untuk heading, paragraf, dan link.
+Penjelasan:
+- `<!DOCTYPE html>`: memberi tahu browser bahwa dokumen menggunakan standar **HTML5**.
+- `<html lang="id">`: elemen akar (*root*). Atribut `lang="id"` membantu browser dan *screen reader* mengenali bahasa konten.
+- `<head>`: menyimpan metadata (encoding karakter, viewport responsif, judul tab, link CSS).
+- `<meta name="viewport" ...>`: wajib agar tampilan rapi di layar ponsel.
+- `<body>`: berisi seluruh konten utama yang terlihat di halaman web.
+- `<h1>`, `<p>`, `<a>`: tag untuk heading, paragraf, dan tautan (*hyperlink*).

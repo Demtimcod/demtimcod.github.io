@@ -1,3 +1,7 @@
+---
+sidebar_position: 3
+---
+
 # Koleksi tipe data
 
 Python menyediakan beberapa tipe data koleksi yang sering digunakan
